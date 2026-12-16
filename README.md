@@ -15,7 +15,8 @@ AAB baru **hanya** dibutuhkan bila pembungkusnya berubah: ikon, `twa-manifest.js
 
 - `versionCode` / `versionName` dibaca dari properti Gradle `-PversionCode` / `-PversionName`.
   Jika tidak diberikan, dipakai `appVersionCode` / `appVersionName` di `twa-manifest.json`.
-- Versi 1 adalah AAB yang diunggah pemilik secara manual. Build CI harus memakai `versionCode >= 2`.
+- Versi 1 (`1.0.0`) adalah AAB yang diunggah pemilik secara manual.
+- Versi 2 (`1.0.1`, `versionCode` 2) membawa set ikon AJBku yang baru. Build CI harus memakai `versionCode >= 2`.
 - `versionCode` harus selalu naik pada setiap unggahan ke Play Console.
 
 ## Cara rilis
@@ -91,10 +92,14 @@ Alur Bubblewrap lokal (tanda tangan di luar Gradle) tetap berjalan.
 ## Peringatan: `bubblewrap update`
 
 `bubblewrap update` **meng-*generate* ulang** `app/build.gradle` dan menghapus dua perubahan kustom
-(ada blok komentar `CUSTOM CHANGES` di file itu). Setelah menjalankannya, terapkan ulang keduanya:
+(ada blok komentar `CUSTOM CHANGES` di file itu). Perintah ini juga **menimpa ikon** di
+`app/src/main/res/` serta atribut `android:roundIcon` di `AndroidManifest.xml`. Setelah menjalankannya,
+terapkan ulang semuanya:
 
 1. `versionCode` / `versionName` dari `-P` atau `twa-manifest.json`.
 2. `signingConfig` release berbasis env var di atas.
+3. Ikon: salin ulang `android/res/` dan `store_icon.png` dari set ikon AJBku, lalu pasang kembali
+   `android:roundIcon="@mipmap/ic_launcher_round"` pada `<application>`.
 
 Periksa juga `twa-manifest.json` (versi harus tetap konsisten) dan jalankan
 `./gradlew bundleRelease -PversionCode=2 -PversionName=1.0.1` untuk memastikan build berhasil.
