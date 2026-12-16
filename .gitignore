@@ -11,3 +11,7 @@ build/
 app/build/
 *.bak
 android-inventory.sh
+*.idsig
+hs_err_pid*.log
+twa-manifest.json.bak
+app-release-unsigned-aligned.apk
