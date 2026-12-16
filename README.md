@@ -16,7 +16,8 @@ AAB baru **hanya** dibutuhkan bila pembungkusnya berubah: ikon, `twa-manifest.js
 - `versionCode` / `versionName` dibaca dari properti Gradle `-PversionCode` / `-PversionName`.
   Jika tidak diberikan, dipakai `appVersionCode` / `appVersionName` di `twa-manifest.json`.
 - Versi 1 (`1.0.0`) adalah AAB yang diunggah pemilik secara manual.
-- Versi 2 (`1.0.1`, `versionCode` 2) membawa set ikon AJBku yang baru. Build CI harus memakai `versionCode >= 2`.
+- Versi 2 (`1.0.1`, `versionCode` 2) membawa set ikon AJBku yang baru.
+- Versi 3 (`1.0.2`, `versionCode` 3) menghapus izin lokasi presisi (`ACCESS_FINE_LOCATION`); hanya `ACCESS_COARSE_LOCATION` yang tersisa. Baris `tools:node="remove"` di `AndroidManifest.xml` ikut hilang bila `bubblewrap update` dijalankan, jadi pasang lagi.
 - `versionCode` harus selalu naik pada setiap unggahan ke Play Console.
 
 ## Cara rilis
